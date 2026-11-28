@@ -1,0 +1,147 @@
+MaranSafe
+Copyright 2026 AbdERRAHMAN EL HAJJAJI
+
+The MaranSafe source code is licensed under the Apache License, Version 2.0
+(see LICENSE). This NOTICE describes what is NOT covered by that license.
+
+========================================================================
+1. MaranSafe name and logo
+========================================================================
+The names "MaranSafe" and "Maran", and the MaranSafe logo (the shield bearing
+the word "MARAN", in all its sizes and versions: logos, emblems, icons,
+favicons, banners, titles, Start button), are used by AbdERRAHMAN EL HAJJAJI
+as trademarks to identify this project.
+
+As stated in Section 6 of the Apache License 2.0, the license does not grant
+permission to use these names, trademarks or logos, except as required for
+reasonable and customary use in describing the origin of the work (for
+example "based on MaranSafe").
+
+You may redistribute these image files unmodified together with MaranSafe
+(source code or Docker images). Forks and derivative works distributed under
+another identity must use a different name and logo, and must remove the
+names "MaranSafe" / "Maran" and the logo from their user interface, images
+and documentation.
+
+The brand images are in app/assets/, bureau/xfce/demarrer.svg and
+docs/logo-source.png. They were created with the assistance of generative AI
+tools (Google Gemini, OpenAI, Anthropic). The other images of the repository
+(for example the desktop wallpaper and docs/maransafe-usage.jpg, apart from
+the name and logo they show) are licensed under the Apache License 2.0.
+
+The translations of the user interface (app/i18n/*.json) were produced with
+the assistance of AI translation tools from the author's original French
+text. They are distributed under the Apache License 2.0 like the rest of
+the source code. They may contain inaccuracies; corrections are welcome.
+
+========================================================================
+2. Third-party software contained in the Docker images
+========================================================================
+The Docker images built from this repository (maransafe-parents,
+maransafe-bureau) contain, in addition to MaranSafe, third-party software
+installed UNMODIFIED from the official Debian GNU/Linux archive (Debian 12
+"bookworm" for maransafe-bureau; the Debian release of the "python:3.11-slim"
+base image for maransafe-parents) and from the official Docker "python" and
+"debian" base images. In maransafe-parents, the Python interpreter (under
+/usr/local) comes from the official Docker "python" image and is licensed
+under the Python Software Foundation License; its source code is available
+at https://www.python.org/downloads/source/.
+Among others: Debian base system, Python, xrdp, xorgxrdp, XFCE, Firefox ESR,
+LibreOffice, GCompris, Tux Paint, Thonny, fcitx5, dnsmasq, iptables,
+tinyproxy, Orchis GTK theme, Papirus icon theme, Noto and DejaVu fonts,
+docker-cli, OpenSSL.
+To reduce the size of maransafe-bureau, a few files of these packages that
+MaranSafe does not use were left out of the image, without changing any of
+the remaining files: unused variants of the Papirus and Orchis themes, the
+spoken descriptions of the Tux Paint stamps in languages MaranSafe does not
+offer, and the Qt WebEngine library with the fcitx5 pinyin dictionary
+manager that needs it. The exact list is in bureau/Dockerfile.
+
+Each of these components remains under its OWN license (for example GPL,
+LGPL, MPL, MIT, BSD, Apache, OFL). The Apache License of MaranSafe does not
+apply to them and does not change their terms. MaranSafe claims no rights
+over them.
+
+Inside each image:
+  - /usr/share/doc/<package>/copyright      license of each Debian package
+  - /usr/share/doc/maransafe/paquets-debian.tsv
+        exact list of installed packages with binary and source versions
+  - /usr/share/doc/maransafe/                MaranSafe license and notice
+
+Source code of third-party components:
+  - The corresponding source code of every Debian package, at the exact
+    version listed in paquets-debian.tsv, is permanently available from the
+    Debian archive and from https://snapshot.debian.org/ (for example with
+    "apt-get source <package>=<version>").
+  - Written offer: for at least three (3) years after the publication of any
+    MaranSafe Docker image, the author will provide, on request and for no
+    more than the cost of physically performing the distribution, a complete
+    machine-readable copy of the corresponding source code of the GPL / LGPL
+    licensed components contained in that image. Requests: open an issue at
+    https://github.com/elhajjaji/maransafe/issues
+
+========================================================================
+3. Optional software installed at the user's request
+========================================================================
+From the "Logiciels" page, parents can install additional software (Debian
+packages, or Visual Studio Code from Microsoft's repository). This software
+is downloaded directly from its publisher by the user's own installation and
+is governed by its publisher's license (Visual Studio Code is distributed by
+Microsoft under the Microsoft Software License Terms, which are NOT an open
+source license). MaranSafe does not redistribute it, and the published
+MaranSafe Docker images do not contain it.
+
+========================================================================
+4. Third-party online services used at run time
+========================================================================
+MaranSafe does not include any telemetry, advertising or tracking, and sends
+no data to its author. The following third-party services are contacted by
+an installation; each is operated by its own provider under its own terms of
+use and privacy policy, which the person who installs MaranSafe must respect:
+
+  - CleanBrowsing "Family Filter" public DNS servers (185.228.168.168 and
+    185.228.169.168): when Internet filtering is enabled for a child, the
+    names of the sites requested by that child's session are resolved by
+    this service. Check its terms before any use other than at home.
+  - Debian package mirrors, the Python Package Index (pypi.org) and, only if
+    Visual Studio Code is installed by a parent, Microsoft's package
+    repository: to download software.
+
+MaranSafe is not affiliated with these providers and gives no guarantee
+about the availability, accuracy or completeness of their filtering.
+
+The text of banners and titles in app/assets/ is set in the Montserrat
+typeface (Copyright The Montserrat Project Authors, SIL Open Font License
+1.1). The font file itself is not distributed in this repository.
+
+========================================================================
+5. Intended use and personal data
+========================================================================
+MaranSafe is intended ONLY for parents or legal guardians supervising their
+own minor children, on equipment they own or manage. It must not be used to
+monitor adults, employees or any other person without a valid legal basis
+and their knowledge. The person who installs MaranSafe is solely responsible
+for complying with the laws that apply to them (privacy, data protection,
+family law).
+
+Usage statistics (applications used, window titles, sites visited, session
+times) are stored only on the installation itself (the "/data" volume or the
+parent account of the VM). They are never transmitted to the author or to
+any third party, apart from the DNS requests described in section 4.
+
+========================================================================
+6. Third-party trademarks
+========================================================================
+Debian, Firefox, Mozilla, LibreOffice, GCompris, Tux Paint, Python, Docker,
+Microsoft, Windows, Hyper-V, Visual Studio Code, YouTube, CleanBrowsing and all other
+product names mentioned in this project are trademarks of their respective
+owners. They are used only to identify those products. MaranSafe is an
+independent project and is not affiliated with, sponsored or endorsed by
+any of these owners.
+
+========================================================================
+7. No warranty
+========================================================================
+MaranSafe is provided "AS IS", without warranties or conditions of any kind,
+as stated in Sections 7 and 8 of the Apache License 2.0. Parental control
+software can be bypassed and does not replace adult supervision.

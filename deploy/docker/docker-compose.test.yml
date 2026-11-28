@@ -1,0 +1,30 @@
+# MaranSafe — tests de bout en bout en mode Docker (à ajouter au fichier compose habituel).
+# Utiliser un projet et des volumes à part, jamais ceux d'une vraie installation :
+#
+#   docker build -t testeur:latest ../../tests/testeur
+#   docker compose -p maransafe-test --env-file test.env -f docker-compose.windows.yml -f docker-compose.test.yml up -d --build
+#   docker exec maransafe-parents sh -c 'apt-get update -qq && apt-get install -y -qq procps'      # commande « free » du scénario
+#   docker exec maransafe-parents sh -c 'printf "%s:%s" "$MARANSAFE_LOGIN" "$MARANSAFE_PASSWORD" > /data/.tableau.conf'
+#   docker exec -w /app maransafe-parents python3 -c "import logique as l; l.load_accounts(); l.save_rules(l.load_rules())"
+#   docker exec -e HOME=/data -e PYTHONPATH=/app -e MARANSAFE_TEST_ECRAN=100 -e MARANSAFE_TEST_NET=container:bureau-enfants -e MARANSAFE_TEST_OUT=maransafe-test_tests_out maransafe-parents python3 /tests/scenario.py A B F E D C G H I
+#
+# - MARANSAFE_TEST_ECRAN=100 : le testeur partage le réseau du bureau ; ses écrans virtuels ne doivent pas
+#   porter les mêmes numéros que les sessions des enfants (:10, :11…).
+# - Aucune session d'enfant ne doit être ouverte pendant les tests (certains tests sont sinon sautés).
+# - MARANSAFE_RESEAU_AUTO=0 (ci-dessous) : le scénario tourne dans maransafe-parents ; sans ce réglage, le tableau
+#   se relancerait tout seul au redémarrage du bureau (test H3/H5) et couperait le scénario en cours.
+#   La reprise automatique se vérifie à part : « docker restart bureau-enfants » sans ce réglage, le tableau
+#   doit répondre de nouveau en moins d'une minute.
+#   docker compose -p maransafe-test -f docker-compose.windows.yml -f docker-compose.test.yml down -v
+#
+# Rapport : volume « tests_out » (rapport.html, resultats.json, captures d'écran).
+services:
+  maransafe-parents:
+    environment:
+      MARANSAFE_RESEAU_AUTO: "0"
+    volumes:
+      - ../../tests:/tests:ro
+      - tests_out:/data/tests/out
+
+volumes:
+  tests_out:

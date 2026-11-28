@@ -1,0 +1,69 @@
+# MaranSafe — start from the published images (no git clone, no build).
+# Works on Docker Desktop (Windows / macOS) and on Linux (bridge network + published ports).
+#
+#   1. Put this file in an empty folder, next to a file named ".env" containing at least:
+#          MARANSAFE_PASSWORD=choose-a-parent-password
+#   2. docker compose -f docker-compose.hub.yml up -d
+#   3. Parents dashboard : https://localhost:8080   (login "parent" + your password; accept the self-signed certificate)
+#      Kids desktop (RDP): localhost:3390           (accounts and passwords: dashboard, "Accounts" page)
+#
+# Optional settings in .env:
+#   MARANSAFE_LOGIN=parent              parent login
+#   MARANSAFE_USERS="driss paul carole" child accounts created at first start (more can be added in the dashboard)
+#   MARANSAFE_PORT=8080                 dashboard port          MARANSAFE_RDP_PORT=3390   remote desktop port
+#   MARANSAFE_VERSION=1.0.0             image version
+#   MARANSAFE_REGISTRY=ghcr.io/elhajjaji   where the images come from: GitHub Container Registry (default),
+#                                          or MARANSAFE_REGISTRY=elhajjaji for Docker Hub
+#
+# The parents container drives the kids desktop through the Docker socket: run it only on a computer you trust.
+
+services:
+  bureau-enfants:
+    image: ${MARANSAFE_REGISTRY:-ghcr.io/elhajjaji}/maransafe-bureau:${MARANSAFE_VERSION:-1.0.0}
+    container_name: bureau-enfants
+    hostname: bureau-enfants
+    restart: unless-stopped
+    init: true
+    shm_size: "2gb"
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: 1
+      net.ipv6.conf.default.disable_ipv6: 1
+    environment:
+      USERS: "${MARANSAFE_USERS:-driss paul carole}"
+    ports:
+      - "${MARANSAFE_PORT:-8080}:8080"
+      - "${MARANSAFE_RDP_PORT:-3390}:3389"
+    # Nothing copied or downloaded can be executed from these folders
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,mode=1777
+      - /var/tmp:rw,nosuid,nodev,noexec,mode=1777
+      - /run/lock:rw,nosuid,nodev,noexec,mode=1777
+      - /run/xrdp/sockdir:rw,nosuid,nodev,noexec,mode=3777
+    volumes:
+      - homes:/home
+      - secrets:/secrets
+
+  maransafe-parents:
+    image: ${MARANSAFE_REGISTRY:-ghcr.io/elhajjaji}/maransafe-parents:${MARANSAFE_VERSION:-1.0.0}
+    container_name: maransafe-parents
+    restart: unless-stopped
+    depends_on:
+      - bureau-enfants
+    network_mode: "service:bureau-enfants"
+    environment:
+      MARANSAFE_DATA_DIR: /data
+      MARANSAFE_VM_NAME: bureau-enfants
+      MARANSAFE_PORT: ${MARANSAFE_PORT:-8080}
+      MARANSAFE_RDP_PORT: ${MARANSAFE_RDP_PORT:-3390}
+      MARANSAFE_USERS: "${MARANSAFE_USERS:-driss paul carole}"
+      MARANSAFE_LOGIN: ${MARANSAFE_LOGIN:-parent}
+      MARANSAFE_PASSWORD: ${MARANSAFE_PASSWORD:?Set MARANSAFE_PASSWORD in the .env file (there is no default password)}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - parents_data:/data
+
+volumes:
+  homes:
+  secrets:
+  parents_data:

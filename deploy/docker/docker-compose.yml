@@ -1,0 +1,71 @@
+# MaranSafe — Mode 2 : 100 % Docker (hôte Linux) avec IP dédiée sur le réseau local.
+# Copier .env.example vers .env, adapter MARANSAFE_LAN_*, puis lancer :
+#   docker compose up -d --build
+
+services:
+  bureau-enfants:
+    build: ../../bureau
+    image: bureau-enfants:latest
+    container_name: bureau-enfants
+    hostname: bureau-enfants
+    restart: unless-stopped
+    init: true
+    shm_size: "2gb"
+    cap_add: [NET_ADMIN]
+    sysctls:
+      net.ipv6.conf.all.disable_ipv6: 1
+      net.ipv6.conf.default.disable_ipv6: 1
+    environment:
+      USERS: "${MARANSAFE_USERS:-driss paul carole}"
+    networks:
+      lan_enfants:
+        ipv4_address: ${MARANSAFE_LAN_IP:-192.168.1.50}
+    # Comme en mode VM : aucun programme copié ou téléchargé ne peut être lancé depuis ces dossiers
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,mode=1777
+      - /var/tmp:rw,nosuid,nodev,noexec,mode=1777
+      - /run/lock:rw,nosuid,nodev,noexec,mode=1777
+      - /run/xrdp/sockdir:rw,nosuid,nodev,noexec,mode=3777
+    volumes:
+      - homes:/home
+      - secrets:/secrets
+
+  maransafe-parents:
+    build:
+      context: ../../app
+      dockerfile: Dockerfile
+    image: maransafe-parents:latest
+    container_name: maransafe-parents
+    restart: unless-stopped
+    depends_on:
+      - bureau-enfants
+    # Partage l'IP LAN dédiée du conteneur bureau-enfants (port 3389 pour enfants, 8080 pour parents)
+    network_mode: "service:bureau-enfants"
+    environment:
+      MARANSAFE_DATA_DIR: /data
+      MARANSAFE_VM_NAME: bureau-enfants
+      MARANSAFE_LAN_IP: ${MARANSAFE_LAN_IP:-192.168.1.50}
+      MARANSAFE_PORT: ${MARANSAFE_PORT:-8080}
+      MARANSAFE_USERS: "${MARANSAFE_USERS:-driss paul carole}"
+      MARANSAFE_LOGIN: ${MARANSAFE_LOGIN:-parent}
+      MARANSAFE_PASSWORD: ${MARANSAFE_PASSWORD:?Definissez MARANSAFE_PASSWORD dans le fichier .env (pas de mot de passe par defaut)}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - parents_data:/data
+
+networks:
+  lan_enfants:
+    # ipvlan L2 fonctionne sur Ethernet, Wi-Fi et VM (IP dédiée avec la MAC de l'hôte)
+    driver: ${MARANSAFE_NET_DRIVER:-ipvlan}
+    driver_opts:
+      parent: ${MARANSAFE_LAN_IFACE:-eth0}
+      ipvlan_mode: l2
+    ipam:
+      config:
+        - subnet: ${MARANSAFE_LAN_SUBNET:-192.168.1.0/24}
+          gateway: ${MARANSAFE_LAN_GW:-192.168.1.1}
+
+volumes:
+  homes:
+  secrets:
+  parents_data:

@@ -1,0 +1,8 @@
+# Jamais dans l'image publiée : fichiers de travail des traductions (phrases collectées sur une
+# vraie installation, donc prénoms et données personnelles possibles), caches Python, secrets.
+i18n/_*
+**/__pycache__
+**/*.pyc
+.env
+*.log
+*.bak

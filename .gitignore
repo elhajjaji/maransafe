@@ -1,0 +1,36 @@
+# --- Jamais publiés : secrets et données de la VM ---
+# clé SSH, mots de passe, jeton, sauvegardes ; configuration d'installation avec mot de passe
+deploy/vm-common/build/
+deploy/vm-common/seed/
+deploy/vm-common/config.env
+vm/build/
+vm/seed/
+vm/config.env
+.env
+deploy/docker/.env
+*.vhdx
+*.vhd
+*.iso
+*.log
+*.bak
+
+# --- Rapports et captures de tests (on y voit les comptes et les mots de passe) ---
+tests/out/
+tests/rapport*/
+tests/apercu*/
+
+# --- Fichiers de travail des traductions (phrases collectées sur la vraie installation) ---
+app/i18n/_*
+
+# --- Divers ---
+__pycache__/
+*.pyc
+.claude/
+Thumbs.db
+desktop.ini
+
+# --- Fichiers internes Hyper-V (dont un état mémoire de la VM), captures de débogage, essais jetables ---
+vm/hyperv/
+tests/*.png
+tests/*.jpg
+tests/essai_*.py
