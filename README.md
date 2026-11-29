@@ -151,7 +151,7 @@ flowchart TD
 - **Parents Dashboard**: `https://<VM_IP>:8080`
 - **Kids Desktop (RDP)**: `<VM_IP>:3389`
 
-To bring an existing VM back up (VM no longer registered in Hyper-V, moved to another disk, changed IP address), run `deploym-windows\demarrer_vm.ps1`: it reads `config.env` (`MARANSAFE_VM_DIR`, `MARANSAFE_VM_SWITCH`), repairs what is needed, starts the VM and checks the dashboard and Remote Desktop. Add `-Verifier` to see what it would do without changing anything.
+To bring an existing VM back up (VM no longer registered in Hyper-V, moved to another disk, changed IP address), run `deploy\vm-windows\demarrer_vm.ps1`: it reads `config.env` (`MARANSAFE_VM_DIR`, `MARANSAFE_VM_SWITCH`), repairs what is needed, starts the VM and checks the dashboard and Remote Desktop. Add `-Verifier` to see what it would do without changing anything.
 
 ### Mode 2 — 100% Docker
 
