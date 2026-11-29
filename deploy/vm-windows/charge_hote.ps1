@@ -8,7 +8,7 @@ $Racine = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Build = if (Test-Path "$Racine\deploy\vm-common\build") { "$Racine\deploy\vm-common\build" } else { "$Racine\vm\build" }
 $Conf  = if (Test-Path "$Racine\deploy\vm-common\config.env") { "$Racine\deploy\vm-common\config.env" } else { "$Racine\vm\config.env" }
 $jeton = (Get-Content -Raw "$Build\jeton_charge.txt").Trim()
-$ip = '192.168.1.15'; $port = '8080'
+$ip = '192.168.1.50'; $port = '8080'
 if (Test-Path $Conf) {
     Get-Content $Conf | ForEach-Object {
         if ($_ -match '^\s*MARANSAFE_VM_IP\s*=\s*["'']?([^"''\s]+)') { $ip = $Matches[1] }

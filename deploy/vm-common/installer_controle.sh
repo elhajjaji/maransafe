@@ -12,7 +12,7 @@ APP="$RACINE/app"
 BUR="$RACINE/bureau"
 CONF="$ICI/config.env"; [ -f "$CONF" ] || CONF="$RACINE/vm/config.env"
 [ -f "$CONF" ] && . "$CONF"
-VM=${MARANSAFE_VM_IP:-192.168.1.15}
+VM=${MARANSAFE_VM_IP:-192.168.1.50}
 USERS_INIT=${MARANSAFE_USERS:-driss paul carole}
 BUILD="$ICI/build"; [ -d "$BUILD" ] || BUILD="$RACINE/vm/build"
 KEY="$BUILD/cle_vm"
@@ -23,8 +23,8 @@ O="-F /dev/null -i $KEY -o StrictHostKeyChecking=accept-new -o UserKnownHostsFil
 # Capacités de l'ordinateur hôte (page Puissance : le curseur est un pourcentage de cet ordinateur).
 # Fonctionne sous Windows (Git Bash / PowerShell) et sous Linux hôte.
 if command -v powershell.exe >/dev/null 2>&1; then
-  powershell.exe -NoProfile -Command '$c=Get-CimInstance Win32_ComputerSystem; $p=(Get-CimInstance Win32_Processor | Select-Object -First 1).Name.Trim();
-    $h=[ordered]@{cpu=$p; threads=[int]$c.NumberOfLogicalProcessors; ram_mo=[int]($c.TotalPhysicalMemory/1MB); disque_libre_go=[int]((Get-PSDrive F).Free/1GB)};
+  MARANSAFE_VM_DIR="$MARANSAFE_VM_DIR" powershell.exe -NoProfile -Command '$c=Get-CimInstance Win32_ComputerSystem; $p=(Get-CimInstance Win32_Processor | Select-Object -First 1).Name.Trim();
+    $h=[ordered]@{cpu=$p; threads=[int]$c.NumberOfLogicalProcessors; ram_mo=[int]($c.TotalPhysicalMemory/1MB); disque_libre_go=[int]((Get-PSDrive $(if($env:MARANSAFE_VM_DIR -match "^([A-Za-z]):"){$Matches[1]}else{$env:SystemDrive.Substring(0,1)})).Free/1GB)};
     try { $m=Get-VM bureau-enfants -ErrorAction Stop; $h.vm_ram_mo=[int]($(if($m.DynamicMemoryEnabled){$m.MemoryMaximum}else{$m.MemoryStartup})/1MB) } catch {}
     $h | ConvertTo-Json -Compress' | tr -d '\r\n' > /tmp/maransafe_hote.json
 else

@@ -10,7 +10,7 @@ ICI=$(cd "$(dirname "$0")" && pwd)
 RACINE=$(cd "$ICI/../.." && pwd)
 CONF="$ICI/config.env"; [ -f "$CONF" ] || CONF="$RACINE/vm/config.env"
 [ -f "$CONF" ] && . "$CONF"
-VM=${MARANSAFE_VM_IP:-192.168.1.15}
+VM=${MARANSAFE_VM_IP:-192.168.1.50}
 BUILD="$ICI/build"; [ -d "$BUILD" ] || BUILD="$RACINE/vm/build"
 ADM=$(cut -d: -f2 "$BUILD/compte_admin_vm.txt")
 

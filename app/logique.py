@@ -1075,7 +1075,7 @@ def apply_internet(eff, ids, sec):
             # En mode libre sans filtre DNS local, autoriser uniquement le port 53 vers le résolveur amont avant de bloquer le LAN
             for proto in ("udp", "tcp"):
                 filt.append(f"-d {up} -p {proto} --dport 53 {o} -j RETURN")
-        # Isolation du réseau local (Livebox, NAS, hôte VM) pour les processus enfants
+        # Isolation du réseau local (box internet, NAS, hôte VM) pour les processus enfants
         filt.append(f"! -o lo -d {LAN_IPS} {o} -j REJECT")
     rules = ("*filter\n:KIDS - [0:0]\n" + "".join(f"-A KIDS {r}\n" for r in filt) + "COMMIT\n"
              "*nat\n:KIDS - [0:0]\n" + "".join(f"-A KIDS {r}\n" for r in nat) + "COMMIT\n")

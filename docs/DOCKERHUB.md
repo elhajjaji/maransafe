@@ -27,7 +27,7 @@ You need Docker with Compose (Docker Desktop on Windows / macOS, or Docker Engin
 `docker-compose.yml` — download it:
 
 ```
-curl -o docker-compose.yml https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.0/deploy/docker/docker-compose.hub.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.1/deploy/docker/docker-compose.hub.yml
 ```
 
 `.env` — choose the parent password (required: MaranSafe refuses to start without one):
@@ -60,7 +60,7 @@ To stop: `docker compose down` (accounts, files and settings are kept in Docker 
 | `MARANSAFE_USERS` | `driss paul carole` | Child accounts created at first start (add or remove others in the dashboard) |
 | `MARANSAFE_PORT` | `8080` | Dashboard port |
 | `MARANSAFE_RDP_PORT` | `3390` | Remote Desktop port |
-| `MARANSAFE_VERSION` | `1.0.0` | Image version |
+| `MARANSAFE_VERSION` | `1.0.1` | Image version |
 | `MARANSAFE_REGISTRY` | `ghcr.io/elhajjaji` | Where the images are pulled from: `ghcr.io/elhajjaji` (GitHub Container Registry) or `elhajjaji` (Docker Hub) |
 
 ## Try it with demo data
@@ -68,7 +68,7 @@ To stop: `docker compose down` (accounts, files and settings are kept in Docker 
 A fresh installation has empty statistics. To see the dashboard filled with 14 days of invented activity:
 
 ```
-curl -O https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.0/demo/charger_demo.py
+curl -O https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.1/demo/charger_demo.py
 docker cp charger_demo.py maransafe-parents:/tmp/
 docker exec maransafe-parents python3 /tmp/charger_demo.py
 ```

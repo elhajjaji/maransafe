@@ -26,7 +26,7 @@ Images are published on GitHub Container Registry (`ghcr.io/elhajjaji/maransafe-
 
 ```bash
 mkdir maransafe && cd maransafe
-curl -o docker-compose.yml https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.0/deploy/docker/docker-compose.hub.yml
+curl -o docker-compose.yml https://raw.githubusercontent.com/elhajjaji/maransafe/1.0.1/deploy/docker/docker-compose.hub.yml
 echo "MARANSAFE_PASSWORD=choose-a-parent-password" > .env
 docker compose up -d
 ```
@@ -151,6 +151,8 @@ flowchart TD
 - **Parents Dashboard**: `https://<VM_IP>:8080`
 - **Kids Desktop (RDP)**: `<VM_IP>:3389`
 
+To bring an existing VM back up (VM no longer registered in Hyper-V, moved to another disk, changed IP address), run `deploym-windows\demarrer_vm.ps1`: it reads `config.env` (`MARANSAFE_VM_DIR`, `MARANSAFE_VM_SWITCH`), repairs what is needed, starts the VM and checks the dashboard and Remote Desktop. Add `-Verifier` to see what it would do without changing anything.
+
 ### Mode 2 — 100% Docker
 
 #### Option A: Linux Host (Dedicated LAN IP via `ipvlan` L2)
@@ -215,7 +217,7 @@ It refuses to run when real statistics already exist (override with `--force`). 
 | `app/` | Parents web dashboard source (`tableau.py`, `logique.py`, `style.py`, `i18n/`, `assets/`, `Dockerfile`) |
 | `bureau/` | Base OS image for the kids desktop (`Dockerfile`, `entrypoint.sh`, `logiciels.sh`, `firefox-net.c`, `sans-internet*.c`, `xfce/`) |
 | `deploy/docker/` | Docker Compose setups (`docker-compose.yml`, `docker-compose.windows.yml`, `docker-compose.hub.yml` for the published images, `docker-compose.test.yml`, `.env.example`) |
-| `deploy/vm-windows/` | Hyper-V scripts for Windows hosts (`creer_vm.ps1`, `charge_hote.ps1`, diagnostics) |
+| `deploy/vm-windows/` | Hyper-V scripts for Windows hosts (`creer_vm.ps1`, `demarrer_vm.ps1`, `charge_hote.ps1`, diagnostics) |
 | `deploy/vm-linux/` | KVM/libvirt script for Linux hosts (`creer_vm_linux.sh`) |
 | `deploy/vm-common/` | Shared VM provisioning & maintenance scripts (`installer_controle.sh`, `installer_tableau.sh`, `config.env.example`) |
 | `demo/` | Demo data set for the dashboard (`charger_demo.py`) |

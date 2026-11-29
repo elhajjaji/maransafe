@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # MaranSafe — espace parents en conteneur Docker (pilote bureau-enfants via docker.sock)
 FROM python:3.11-slim
-ARG VERSION=1.0.0
+ARG VERSION=1.0.1
 LABEL org.opencontainers.image.title="maransafe-parents" \
       org.opencontainers.image.description="MaranSafe - tableau de bord HTTPS des parents (controle parental)" \
       org.opencontainers.image.version="${VERSION}" \

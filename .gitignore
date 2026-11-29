@@ -6,6 +6,8 @@ deploy/vm-common/config.env
 vm/build/
 vm/seed/
 vm/config.env
+vm/
+*.avant
 .env
 deploy/docker/.env
 *.vhdx

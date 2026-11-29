@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 AbdERRAHMAN EL HAJJAJI
 # SPDX-License-Identifier: Apache-2.0
-# Crée la VM Hyper-V "bureau-enfants" avec sa propre IP sur la Livebox.
+# Crée la VM Hyper-V "bureau-enfants" avec sa propre IP sur le reseau de la maison.
 # A lancer dans un PowerShell ouvert en tant qu'administrateur :
 #   powershell -ExecutionPolicy Bypass -File deploy\vm-windows\creer_vm.ps1
 $ErrorActionPreference = 'Stop'
@@ -67,7 +67,7 @@ Set-VMDvdDrive -VMName $VmName -Path $null
 if ($ok) {
     Write-Host ""
     Write-Host "PRET ! Connexion Bureau a distance : $ip" -ForegroundColor Green
-    Write-Host "Conseil : dans la Livebox, reservez l'IP $ip pour l'adresse MAC $mac."
+    Write-Host "Conseil : dans la box internet, reservez l'IP $ip pour l'adresse MAC $mac."
 } else {
     Write-Host "La VM a l'IP $ip mais le bureau n'est pas encore pret. Reessayez dans quelques minutes." -ForegroundColor Yellow
 }

@@ -8,7 +8,7 @@ COPY firefox-net.c sans-internet.c sans-internet-ff.c /src/
 RUN gcc -O2 -Wall -o /firefox-net /src/firefox-net.c     && gcc -O2 -Wall -o /sans-internet /src/sans-internet.c     && gcc -O2 -Wall -shared -fPIC -o /sans-internet-ff.so /src/sans-internet-ff.c -ldl
 
 FROM debian:bookworm-slim
-ARG VERSION=1.0.0
+ARG VERSION=1.0.1
 LABEL org.opencontainers.image.title="maransafe-bureau" \
       org.opencontainers.image.description="MaranSafe - bureau Linux multi-sessions (XFCE + RDP) des enfants. Contient des logiciels tiers sous leurs propres licences." \
       org.opencontainers.image.version="${VERSION}" \
